@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <title>タスク管理アプリ</title>
+        <link rel="stylesheet" href="des.css">
+        <script>
+            // Definition
+            let counter = 1;
+            let totalpoint = 0;
+            // Function
+            function addTask(){
+                let input=document.getElementById("taskName").value;
+                let inputpt=document.getElementById("taskPoint").value;
+                if (input==""||inputpt=="") {
+                    return;
+                }
+                let removebutton = ' <input type="button" value="delete" id="delete'+counter+'" onclick="deleteTask(this.id)">'
+                let check = '<input type="checkbox" value="1" id="check'+counter+'" disabled="disabled"/>'
+                let compbutton = ' <input type="button" value="complete" id="comp'+counter+'" onclick="compTask(this.id)">'
+                let nowtext ='<li id="task'+counter+'">'
+                                +check
+                                +input+'&emsp;'
+                                +'<p id="point'+counter+'">'+inputpt+'</p> pt&emsp;'
+                                +getTime()
+                                +'<span class="buttons-container">'
+                                +removebutton 
+                                +compbutton
+                                +'</span>'
+                                +'</li>';
+                document.getElementById("taskList").innerHTML+=nowtext;
+                nowtext=document.getElementById("taskList").innerHTML;
+                totalpoint += parseInt(inputpt); // 文字列から整数に変換して加算
+                document.getElementById("todayPoint").innerHTML = totalpoint;
+                let nowpoint=document.getElementById("todayPoint").innerHTML;
+                localStorage.setItem('data', nowtext);
+                localStorage.setItem('point', nowpoint);
+                counter++;
+                localStorage.setItem('counter', counter);
+                document.getElementById("taskName").value="";
+                document.getElementById("taskPoint").value="";
+            }
+            function deleteTask(id){
+                const point = document.querySelector("#point"+id.split("delete")[1]);
+                // alert(point.point.innerText);
+                totalpoint -= parseInt(point.innerText); // 文字列から整数に変換して加算
+                document.getElementById("todayPoint").innerHTML = totalpoint;
+                let nowpoint=document.getElementById("todayPoint").innerHTML;
+                localStorage.setItem('point', nowpoint);
+
+                const parent = document.querySelector("#"+id).parentElement.parentElement;
+                parent.remove();
+                const nowtext=document.getElementById("taskList").innerHTML;
+                localStorage.setItem('data', nowtext);
+            }
+            function compTask(id){
+                const parent = document.querySelector("#check"+id.split("comp")[1]);
+                parent.checked = !parent.checked;
+            }
+            function loadTaskFirst(){
+                const task=localStorage.getItem('data');
+                const countertmp=localStorage.getItem('counter');
+                const totalpointtmp=localStorage.getItem('point');
+                if(task!="undefined"){
+                    document.getElementById("taskList").innerHTML=task;
+                    getTimeHead();
+                }
+                if(countertmp!=null && totalpointtmp!=null){
+                    counter=localStorage.getItem('counter');
+                    totalpoint=localStorage.getItem('point');
+                    document.getElementById("todayPoint").innerHTML = totalpoint;
+                }
+            }
+            function loadTask(){
+                const task=localStorage.getItem('data');
+                const countertmp=localStorage.getItem('counter');
+                const totalpointtmp=localStorage.getItem('point');
+                if(task==null){
+                    alert("読み込む設定がありませんでした。")
+                }else if (task!="undefined"){
+                    document.getElementById("taskList").innerHTML=task;
+                }
+                if(countertmp!=null && totalpointtmp!=null){
+                    counter=localStorage.getItem('counter');
+                    totalpoint=localStorage.getItem('point');
+                }
+            }
+            function clearTask(){
+                var result = confirm('データを消去しますか？');
+                if(result) {
+                    localStorage.clear();
+                    counter=1;
+                    if (!alert("データを消去しました。")) {
+                        location.reload();
+                    }
+                } else {
+                    
+                }
+            }
+            function getTime(){
+                var weekday = [ "日", "月", "火", "水", "木", "金", "土" ];
+                var now = new Date();
+                var month = now.getMonth();
+                var date = now.getDate();
+                var day = now.getDay();
+                var nowhour = now.getHours();
+                var nowminutes = now.getMinutes();
+                return text = month+1 +"/"+ date + "(" + weekday[day] + ") "
+                                +nowhour + ":" + nowminutes; 
+            }
+            function getTimeHead(){
+                var weekday = [ "日", "月", "火", "水", "木", "金", "土" ];
+                var now = new Date();
+                var month = now.getMonth();
+                var date = now.getDate();
+                var day = now.getDay();
+                var text = month+1 +"/"+ date + "(" + weekday[day] + ") "; 
+                document.getElementById("realtime").innerHTML = text;
+            }
+        </script>
+        </script>
+    </head>
+    <body onload="loadTaskFirst()">
+        <h1>タスク管理アプリ</h1>
+        <p>本日は<span id="realtime"></span>です</p>
+        タスク名<input type="text" id="taskName" /><br\>
+        ポイント<input type="number" id="taskPoint" size="3" min="0" max="10000"/>Pt<br/>
+        <input type="button" value="登録" onclick="addTask()"/>
+        <input type="button" value="データの回復" onclick="loadTask()"/>
+        <input type="button" value="データの消去" onclick="clearTask()"/>
+
+        <hr/>
+
+        <ul style="padding-left: 0">
+            <span id="taskList" style="list-style: none"></span>
+        </ul>
+
+        <p>合計得点 : <span id="todayPoint"></span></p>
+
+    </body>
+</html>

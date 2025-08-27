@@ -1,0 +1,167 @@
+/* ベース設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+/* ボディの設定 */
+body {
+    background-color: #f4f4f9;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* ヘッダー設定 */
+h1 {
+    font-size: 2.5rem;
+    color: #4CAF50;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* 日付 */
+p {
+    font-size: 1.1rem;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+/* 入力フォーム */
+input[type="text"], input[type="number"] {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin: 5px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+/* ボタン（登録・データの回復・データの消去） */
+input[type="button"] {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 15px; /* ボタンサイズを小さく */
+    font-size: 0.9rem;
+    margin: 8px 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+input[type="button"]:hover {
+    background-color: #45a049;
+}
+
+/* データの回復ボタン */
+input[type="button"][value="データの回復"] {
+    background-color: #2196F3;
+}
+
+input[type="button"][value="データの回復"]:hover {
+    background-color: #1976D2;
+}
+
+/* データの消去ボタン */
+input[type="button"][value="データの消去"] {
+    background-color: #f44336;
+}
+
+input[type="button"][value="データの消去"]:hover {
+    background-color: #e53935;
+}
+
+/* リスト */
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+li {
+    background-color: white;
+    padding: 15px;
+    margin: 0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    width: auto; /* 幅を自動で調整 */
+    min-width: 200px; /* 最小幅を指定 */
+}
+
+/* ボタン（deleteとcomplete）のスタイル */
+li .buttons-container {
+    display: flex;
+    gap: 10px;
+    flex-wrap: nowrap;
+    width: auto;
+}
+
+li button {
+    background-color: #f44336; /* deleteボタンの色 */
+    color: white;
+    border: none;
+    padding: 3px 6px; /* 小さくした padding */
+    font-size: 0.7rem; /* 小さくしたフォントサイズ */
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 45%; /* ボタンの幅 */
+    min-width: 60px; /* ボタンの最小幅 */
+}
+
+li button:hover {
+    background-color: #e53935;
+}
+
+li button.complete {
+    background-color: #4CAF50; /* completeボタンの色 */
+}
+
+li button.complete:hover {
+    background-color: #45a049;
+}
+/* スマホ用のレスポンシブ */
+@media screen and (max-width: 768px) {
+    /* タイトル */
+    h1 {
+        font-size: 2rem; /* スマホ用に少し大きめに */
+    }
+
+    /* 日付 */
+    p {
+        font-size: 1.2rem; /* 日付の文字も少し大きく */
+    }
+
+    /* 入力フォーム */
+    input[type="text"], input[type="number"], input[type="button"] {
+        width: 100%;
+        font-size: 1.2rem; /* 入力フィールドとボタンのフォントサイズを大きく */
+        padding: 12px;
+    }
+
+    /* リストアイテム（liタグ）のテキスト */
+    li {
+        font-size: 1.1rem; /* リストアイテムの文字サイズを少し大きく */
+    }
+
+    /* テキスト部分が折り返されるように */
+    li span {
+        word-wrap: break-word; /* 長いテキストが折り返されるように */
+        white-space: normal;
+        flex-grow: 1; /* テキスト部分がボタン間で伸びる */
+        margin-right: 10px; /* ボタンとのスペース */
+        font-size: 1.1rem; /* テキストのフォントサイズを調整 */
+    }
+
+    /* ボタンのフォントサイズ */
+    li button {
+        font-size: 1rem; /* ボタン内の文字を大きく */
+    }
+}
